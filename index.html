@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samsung Affiliate System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+        }
+        .product-card {
+            transition: transform 0.3s;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .dashboard-card {
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1428a0;
+        }
+        .affiliate-link {
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+        }
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-brands fa-android"></i> Samsung Affiliates
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products">Products</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#login">Dashboard</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="#login" class="btn btn-outline-light me-2">Login</a>
+                    <a href="#register" class="btn btn-primary">Register</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content - Will be replaced by router -->
+    <div id="app" class="container-fluid p-0">
+        <!-- Content will be dynamically loaded here -->
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>Samsung Affiliate Program</h5>
+                    <p>Earn commissions by promoting Samsung's latest products.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html" class="text-light">Home</a></li>
+                        <li><a href="products.html" class="text-light">Products</a></li>
+                        <li><a href="#dashboard" class="text-light">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-envelope"></i> support@samsung-affiliates.com</p>
+                    <p><i class="fas fa-phone"></i> +1 (234) 567-8901</p>
+                </div>
+            </div>
+            <hr>
+            <p class="text-center mb-0">© 2023 Samsung Affiliate Program. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Simple router to handle navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize data if not exists
+            initData();
+            
+            // Simple routing based on hash
+            const routes = {
+                '': homePage,
+                '#login': loginPage,
+                '#register': registerPage,
+                '#products': productsPage,
+                '#dashboard': dashboardPage,
+                '#product-detail': productDetailPage,
+                '#cart': cartPage
+            };
+            
+            const app = document.getElementById('app');
+            
+            function navigate() {
+                const hash = window.location.hash || '';
+                const routeFunction = routes[hash] || homePage;
+                routeFunction();
+            }
+            
+            function homePage() {
+                app.innerHTML = `
+                    <!-- Hero Section -->
+                    <section class="hero-section text-center">
+                        <div class="container">
+                            <h1 class="display-4 fw-bold">Samsung Affiliate Program</h1>
+                            <p class="lead">Earn commissions by promoting the latest Samsung products</p>
+                            <a href="#register" class="btn btn-primary btn-lg me-2">Become an Affiliate</a>
+                            <a href="#products" class="btn btn-outline-light btn-lg">View Products</a>
+                        </div>
+                    </section>
+
+                    <!-- How It Works -->
+                    <section class="py-5">
+                        <div class="container">
+                            <h2 class="text-center mb-5">How It Works</h2>
+                            <div class="row">
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-user-plus fa-2x text-white"></i>
+                                    </div>
+                                    <h4>1. Sign Up</h4>
+                                    <p>Register as an affiliate and get your unique referral link</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-share-alt fa-2x text-white"></i>
+                                    </div>
+                                    <h4>2. Share</h4>
+                                    <p>Share your link on social media, websites, or with friends</p>
+                                </div>
+                                <div class="col-md-4 text-center mb-4">
+                                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+                                        <i class="fas fa-chart-line fa-2x text-white"></i>
+                                    </div>
+                                    <h4>3. Earn</h4>
+                                    <p>Earn commissions on every sale made through your link</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Featured Products -->
+                    <section class="py-5 bg-light">
+                        <div class="container">
+                            <h2 class="text-center mb-5">Featured Products</h2>
+                            <div class="row" id="featured-products">
+                                <!-- Products will be loaded here -->
+                            </div>
+                            <div class="text-center mt-4">
+                                <a href="#products" class="btn btn-primary">View All Products</a>
+                            </div>
+                        </div>
+                    </section>
+                `;
+                loadFeaturedProducts();
+            }
+            
+            function loginPage() {
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-6 col-lg-5">
+                                <div class="card shadow">
+                                    <div class="card-body p-5">
+                                        <h2 class="text-center mb-4">Login</h2>
+                                        <form id="loginForm">
+                                            <div class="mb-3">
+                                                <label for="email" class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">Password</label>
+                                                <input type="password" class="form-control" id="password" required>
+                                            </div>
+                                            <div class="d-grid">
+                                                <button type="submit" class="btn btn-primary">Login</button>
+                                            </div>
+                                        </form>
+                                        <div class="text-center mt-3">
+                                            <p>Don't have an account? <a href="#register">Register here</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                document.getElementById('loginForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    
+                    // Simulate login
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const user = users.find(u => u.email === email && u.password === password);
+                    
+                    if (user) {
+                        localStorage.setItem('currentUser', JSON.stringify(user));
+                        alert('Login successful!');
+                        window.location.hash = '#dashboard';
+                    } else {
+                        alert('Invalid credentials');
+                    }
+                });
+            }
+            
+            function registerPage() {
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <div class="row justify-content-center">
+                            <div class="col-md-8 col-lg-6">
+                                <div class="card shadow">
+                                    <div class="card-body p-5">
+                                        <h2 class="text-center mb-4">Register as Affiliate</h2>
+                                        <form id="registerForm">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="firstName" class="form-label">First Name</label>
+                                                    <input type="text" class="form-control" id="firstName" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="lastName" class="form-label">Last Name</label>
+                                                    <input type="text" class="form-control" id="lastName" required>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="email" class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="email" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="whatsapp" class="form-label">WhatsApp Number</label>
+                                                <input type="tel" class="form-control" id="whatsapp" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="referralCode" class="form-label">Referral Code (Username)</label>
+                                                <input type="text" class="form-control" id="referralCode" required>
+                                                <div class="form-text" id="codeStatus">This will be your unique referral code</div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="password" class="form-label">Password</label>
+                                                <input type="password" class="form-control" id="password" required>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label for="confirmPassword" class="form-label">Confirm Password</label>
+                                                <input type="password" class="form-control" id="confirmPassword" required>
+                                            </div>
+                                            <div class="d-grid">
+                                                <button type="submit" class="btn btn-primary">Register</button>
+                                            </div>
+                                        </form>
+                                        <div class="text-center mt-3">
+                                            <p>Already have an account? <a href="#login">Login here</a></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Check referral code availability
+                document.getElementById('referralCode').addEventListener('blur', function() {
+                    const code = this.value;
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const exists = users.some(u => u.referralCode === code);
+                    
+                    const statusEl = document.getElementById('codeStatus');
+                    if (exists) {
+                        statusEl.innerHTML = '<span class="text-danger">This code is already taken</span>';
+                    } else {
+                        statusEl.innerHTML = '<span class="text-success">This code is available</span>';
+                    }
+                });
+                
+                document.getElementById('registerForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const firstName = document.getElementById('firstName').value;
+                    const lastName = document.getElementById('lastName').value;
+                    const email = document.getElementById('email').value;
+                    const whatsapp = document.getElementById('whatsapp').value;
+                    const referralCode = document.getElementById('referralCode').value;
+                    const password = document.getElementById('password').value;
+                    const confirmPassword = document.getElementById('confirmPassword').value;
+                    
+                    if (password !== confirmPassword) {
+                        alert('Passwords do not match');
+                        return;
+                    }
+                    
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    
+                    // Check if referral code is already taken
+                    if (users.some(u => u.referralCode === referralCode)) {
+                        alert('Referral code is already taken. Please choose another one.');
+                        return;
+                    }
+                    
+                    // Create new user
+                    const newUser = {
+                        id: Date.now(),
+                        firstName,
+                        lastName,
+                        email,
+                        whatsapp,
+                        referralCode,
+                        password, // In real app, this would be hashed
+                        isManager: false,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    users.push(newUser);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.setItem('currentUser', JSON.stringify(newUser));
+                    
+                    alert('Registration successful!');
+                    window.location.hash = '#dashboard';
+                });
+            }
+            
+            function productsPage() {
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <h1 class="text-center mb-5">Samsung Products</h1>
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Search products..." id="searchInput">
+                            </div>
+                            <div class="col-md-6">
+                                <select class="form-select" id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                    <option value="phone">Phones</option>
+                                    <option value="tablet">Tablets</option>
+                                    <option value="watch">Watches</option>
+                                    <option value="accessory">Accessories</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row" id="products-container">
+                            <!-- Products will be loaded here -->
+                        </div>
+                    </div>
+                `;
+                loadProducts();
+                
+                // Add event listeners for search and filter
+                document.getElementById('searchInput').addEventListener('input', loadProducts);
+                document.getElementById('categoryFilter').addEventListener('change', loadProducts);
+            }
+            
+            function productDetailPage() {
+                const params = new URLSearchParams(window.location.hash.split('?')[1]);
+                const productId = params.get('id');
+                
+                if (!productId) {
+                    app.innerHTML = '<div class="container py-5"><div class="alert alert-danger">Product not found</div></div>';
+                    return;
+                }
+                
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const product = products.find(p => p.id == productId);
+                
+                if (!product) {
+                    app.innerHTML = '<div class="container py-5"><div class="alert alert-danger">Product not found</div></div>';
+                    return;
+                }
+                
+                // Check if there's a referral code in the URL
+                const ref = params.get('ref');
+                if (ref) {
+                    // Save the referral in visitors table simulation
+                    const visitors = JSON.parse(localStorage.getItem('visitors') || '[]');
+                    visitors.push({
+                        id: Date.now(),
+                        referralCode: ref,
+                        ipAddress: 'simulated',
+                        userAgent: navigator.userAgent,
+                        dateClicked: new Date().toISOString(),
+                        productId: productId
+                    });
+                    localStorage.setItem('visitors', JSON.stringify(visitors));
+                    
+                    // Store in session for attribution
+                    sessionStorage.setItem('attribution', ref);
+                }
+                
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item"><a href="#products">Products</a></li>
+                                <li class="breadcrumb-item active">${product.name}</li>
+                            </ol>
+                        </nav>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <img src="${product.imageUrl}" class="img-fluid rounded" alt="${product.name}">
+                            </div>
+                            <div class="col-md-6">
+                                <h1>${product.name}</h1>
+                                <p class="text-muted">${product.category}</p>
+                                <p>${product.description}</p>
+                                <h3 class="text-primary my-4">$${product.price.toFixed(2)}</h3>
+                                
+                                <div class="d-flex mb-3">
+                                    <button class="btn btn-outline-secondary me-2" id="decrement">-</button>
+                                    <input type="number" class="form-control text-center me-2" value="1" min="1" id="quantity" style="width: 80px;">
+                                    <button class="btn btn-outline-secondary" id="increment">+</button>
+                                </div>
+                                
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-primary btn-lg" id="addToCart">Add to Cart</button>
+                                    <button class="btn btn-outline-primary btn-lg">Share Product</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-5">
+                            <h3>Product Details</h3>
+                            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nullam eget felis eget urna ultrices ultricies. Phasellus tempus sapien id lectus convallis, at aliquet nunc aliquet.</p>
+                            <p>Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Donec velit nunc, elementum sit amet finibus a, convallis vitae lacus.</p>
+                        </div>
+                    </div>
+                `;
+                
+                // Quantity controls
+                document.getElementById('decrement').addEventListener('click', function() {
+                    const quantityInput = document.getElementById('quantity');
+                    if (quantityInput.value > 1) {
+                        quantityInput.value = parseInt(quantityInput.value) - 1;
+                    }
+                });
+                
+                document.getElementById('increment').addEventListener('click', function() {
+                    const quantityInput = document.getElementById('quantity');
+                    quantityInput.value = parseInt(quantityInput.value) + 1;
+                });
+                
+                // Add to cart
+                document.getElementById('addToCart').addEventListener('click', function() {
+                    const quantity = parseInt(document.getElementById('quantity').value);
+                    const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                    
+                    // Check if product already in cart
+                    const existingItemIndex = cart.findIndex(item => item.productId == productId);
+                    
+                    if (existingItemIndex !== -1) {
+                        cart[existingItemIndex].quantity += quantity;
+                    } else {
+                        cart.push({
+                            productId: product.id,
+                            name: product.name,
+                            price: product.price,
+                            imageUrl: product.imageUrl,
+                            quantity: quantity
+                        });
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    
+                    alert('Product added to cart!');
+                });
+            }
+            
+            function cartPage() {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <h1 class="mb-4">Shopping Cart</h1>
+                        
+                        ${cart.length === 0 ? `
+                            <div class="text-center py-5">
+                                <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+                                <h3>Your cart is empty</h3>
+                                <p>Browse our products and add items to your cart</p>
+                                <a href="#products" class="btn btn-primary">View Products</a>
+                            </div>
+                        ` : `
+                            <div class="row">
+                                <div class="col-md-8">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Cart Items</h5>
+                                            <div id="cart-items">
+                                                ${cart.map(item => `
+                                                    <div class="d-flex border-bottom pb-3 mb-3">
+                                                        <img src="${item.imageUrl}" alt="${item.name}" style="width: 100px; height: 100px; object-fit: cover;" class="rounded me-3">
+                                                        <div class="flex-grow-1">
+                                                            <h5>${item.name}</h5>
+                                                            <p class="text-muted">$${item.price.toFixed(2)} each</p>
+                                                            <div class="d-flex align-items-center">
+                                                                <button class="btn btn-outline-secondary btn-sm me-2" onclick="updateQuantity(${item.productId}, -1)">-</button>
+                                                                <span>${item.quantity}</span>
+                                                                <button class="btn btn-outline-secondary btn-sm ms-2" onclick="updateQuantity(${item.productId}, 1)">+</button>
+                                                                <button class="btn btn-link text-danger ms-3" onclick="removeFromCart(${item.productId})">
+                                                                    <i class="fas fa-trash"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div class="text-end">
+                                                            <h5>$${(item.price * item.quantity).toFixed(2)}</h5>
+                                                        </div>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Order Summary</h5>
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Subtotal</span>
+                                                <span>$${calculateCartTotal().toFixed(2)}</span>
+                                            </div>
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Shipping</span>
+                                                <span>$10.00</span>
+                                            </div>
+                                            <hr>
+                                            <div class="d-flex justify-content-between mb-3">
+                                                <strong>Total</strong>
+                                                <strong>$${(calculateCartTotal() + 10).toFixed(2)}</strong>
+                                            </div>
+                                            <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#checkoutModal">Proceed to Checkout</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        `}
+                    </div>
+                    
+                    <!-- Checkout Modal -->
+                    <div class="modal fade" id="checkoutModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Checkout</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="checkoutForm">
+                                        <div class="mb-3">
+                                            <label for="customerName" class="form-label">Full Name</label>
+                                            <input type="text" class="form-control" id="customerName" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="customerAddress" class="form-label">Address</label>
+                                            <textarea class="form-control" id="customerAddress" rows="2" required></textarea>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label for="customerPhone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="customerPhone" required>
+                                        </div>
+                                    </form>
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                    <button type="button" class="btn btn-primary" id="completeOrderBtn">Complete Order</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                if (cart.length > 0) {
+                    // Complete order button
+                    document.getElementById('completeOrderBtn').addEventListener('click', function() {
+                        const customerName = document.getElementById('customerName').value;
+                        const customerAddress = document.getElementById('customerAddress').value;
+                        const customerPhone = document.getElementById('customerPhone').value;
+                        
+                        if (!customerName || !customerAddress || !customerPhone) {
+                            alert('Please fill all fields');
+                            return;
+                        }
+                        
+                        // Get attribution from session
+                        const attribution = sessionStorage.getItem('attribution');
+                        let affiliateId = null;
+                        
+                        if (attribution) {
+                            const users = JSON.parse(localStorage.getItem('users') || '[]');
+                            const affiliate = users.find(u => u.referralCode === attribution);
+                            if (affiliate) {
+                                affiliateId = affiliate.id;
+                            }
+                        }
+                        
+                        // Create order
+                        const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                        const newOrder = {
+                            id: Date.now(),
+                            customerName,
+                            customerAddress,
+                            customerPhone,
+                            totalAmount: calculateCartTotal() + 10,
+                            status: 'pending',
+                            affiliateId,
+                            dateOrdered: new Date().toISOString(),
+                            items: cart
+                        };
+                        
+                        orders.push(newOrder);
+                        localStorage.setItem('orders', JSON.stringify(orders));
+                        
+                        // Clear cart
+                        localStorage.removeItem('cart');
+                        
+                        // Close modal
+                        const modal = bootstrap.Modal.getInstance(document.getElementById('checkoutModal'));
+                        modal.hide();
+                        
+                        alert('Order placed successfully!');
+                        window.location.hash = '#products';
+                    });
+                }
+            }
+            
+            function dashboardPage() {
+                const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+                
+                if (!currentUser) {
+                    alert('Please login to access dashboard');
+                    window.location.hash = '#login';
+                    return;
+                }
+                
+                // Get user stats
+                const visitors = JSON.parse(localStorage.getItem('visitors') || '[]');
+                const orders = JSON.parse(localStorage.getItem('orders') || '[]');
+                
+                const userVisitors = visitors.filter(v => v.referralCode === currentUser.referralCode);
+                const userOrders = orders.filter(o => o.affiliateId === currentUser.id);
+                const successfulSales = userOrders.filter(o => o.status === 'paid').length;
+                
+                app.innerHTML = `
+                    <div class="container py-5">
+                        <h1 class="mb-4">Affiliate Dashboard</h1>
+                        
+                        <div class="row mb-5">
+                            <div class="col-md-4">
+                                <div class="card dashboard-card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-mouse-pointer fa-3x text-primary mb-3"></i>
+                                        <h3 class="stats-number">${userVisitors.length}</h3>
+                                        <p class="text-muted">Link Clicks</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card dashboard-card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-shopping-cart fa-3x text-success mb-3"></i>
+                                        <h3 class="stats-number">${userOrders.length}</h3>
+                                        <p class="text-muted">Total Sales</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card dashboard-card text-center">
+                                    <div class="card-body">
+                                        <i class="fas fa-dollar-sign fa-3x text-warning mb-3"></i>
+                                        <h3 class="stats-number">$${(successfulSales * 20).toFixed(2)}</h3>
+                                        <p class="text-muted">Total Earnings</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card dashboard-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Your Referral Link</h5>
+                                        <div class="affiliate-link">
+                                            <code id="referralLink">https://samsung-affiliates.com/#products?ref=${currentUser.referralCode}</code>
+                                        </div>
+                                        <button class="btn btn-outline-primary mt-2" id="copyLinkBtn">
+                                            <i class="fas fa-copy"></i> Copy Link
+                                        </button>
+                                        <div class="mt-3">
+                                            <p>Share your link:</p>
+                                            <div>
+                                                <button class="btn btn-outline-primary me-2"><i class="fab fa-facebook"></i></button>
+                                                <button class="btn btn-outline-info me-2"><i class="fab fa-twitter"></i></button>
+                                                <button class="btn btn-outline-danger me-2"><i class="fab fa-instagram"></i></button>
+                                                <button class="btn whatsapp-btn"><i class="fab fa-whatsapp"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card dashboard-card">
+                                    <div class="card-body">
+                                        <h5 class="card-title">Recent Clicks</h5>
+                                        ${userVisitors.length === 0 ? `
+                                            <p class="text-muted">No clicks yet</p>
+                                        ` : `
+                                            <div class="table-responsive">
+                                                <table class="table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Date</th>
+                                                            <th>Product</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        ${userVisitors.slice(-5).map(visitor => {
+                                                            const products = JSON.parse(localStorage.getItem('products') || '[]');
+                                                            const product = products.find(p => p.id == visitor.productId);
+                                                            return `
+                                                                <tr>
+                                                                    <td>${new Date(visitor.dateClicked).toLocaleDateString()}</td>
+                                                                    <td>${product ? product.name : 'Unknown'}</td>
+                                                                </tr>
+                                                            `;
+                                                        }).join('')}
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        `}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="card dashboard-card mt-4">
+                            <div class="card-body">
+                                <h5 class="card-title">Recent Sales</h5>
+                                ${userOrders.length === 0 ? `
+                                    <p class="text-muted">No sales yet</p>
+                                ` : `
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Order ID</th>
+                                                    <th>Date</th>
+                                                    <th>Customer</th>
+                                                    <th>Amount</th>
+                                                    <th>Status</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                ${userOrders.slice(-5).map(order => `
+                                                    <tr>
+                                                        <td>#${order.id}</td>
+                                                        <td>${new Date(order.dateOrdered).toLocaleDateString()}</td>
+                                                        <td>${order.customerName}</td>
+                                                        <td>$${order.totalAmount.toFixed(2)}</td>
+                                                        <td><span class="badge bg-${order.status === 'paid' ? 'success' : 'warning'}">${order.status}</span></td>
+                                                    </tr>
+                                                `).join('')}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                `}
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                // Copy link functionality
+                document.getElementById('copyLinkBtn').addEventListener('click', function() {
+                    const link = document.getElementById('referralLink').textContent;
+                    navigator.clipboard.writeText(link).then(() => {
+                        alert('Link copied to clipboard!');
+                    });
+                });
+            }
+            
+            // Initialize routing
+            window.addEventListener('hashchange', navigate);
+            navigate();
+            
+            // Helper functions
+            function initData() {
+                // Initialize products if not exists
+                if (!localStorage.getItem('products')) {
+                    const products = [
+                        {
+                            id: 1,
+                            name: "Samsung Galaxy S24 Ultra",
+                            description: "The ultimate smartphone with advanced camera and AI features",
+                            price: 1199.99,
+                            category: "phone",
+                            imageUrl: "https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        },
+                        {
+                            id: 2,
+                            name: "Samsung Galaxy Z Fold5",
+                            description: "The most powerful foldable phone with a large flexible display",
+                            price: 1799.99,
+                            category: "phone",
+                            imageUrl: "https://images.unsplash.com/photo-1621330396173-e41b1cafd17f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        },
+                        {
+                            id: 3,
+                            name: "Samsung Galaxy Watch6",
+                            description: "Advanced health monitoring and fitness tracking smartwatch",
+                            price: 329.99,
+                            category: "watch",
+                            imageUrl: "https://images.unsplash.com/photo-1551816230-ef5deaed4a26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        },
+                        {
+                            id: 4,
+                            name: "Samsung Galaxy Tab S9",
+                            description: "Premium Android tablet with stunning display and S Pen",
+                            price: 799.99,
+                            category: "tablet",
+                            imageUrl: "https://images.unsplash.com/photo-1621330396165-87fbd47b8d4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        },
+                        {
+                            id: 5,
+                            name: "Samsung Galaxy Buds2 Pro",
+                            description: "Premium noise cancelling wireless earbuds with hi-fi sound",
+                            price: 229.99,
+                            category: "accessory",
+                            imageUrl: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        },
+                        {
+                            id: 6,
+                            name: "Samsung 55\" QLED 4K TV",
+                            description: "Stunning 4K QLED TV with quantum dot technology",
+                            price: 899.99,
+                            category: "tv",
+                            imageUrl: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80"
+                        }
+                    ];
+                    localStorage.setItem('products', JSON.stringify(products));
+                }
+                
+                // Create a default manager account
+                if (!localStorage.getItem('users')) {
+                    const users = [
+                        {
+                            id: 1,
+                            firstName: "Admin",
+                            lastName: "Manager",
+                            email: "admin@samsung.com",
+                            whatsapp: "+1234567890",
+                            referralCode: "admin",
+                            password: "admin123",
+                            isManager: true,
+                            createdAt: new Date().toISOString()
+                        }
+                    ];
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+            }
+            
+            function loadFeaturedProducts() {
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const featuredContainer = document.getElementById('featured-products');
+                
+                if (featuredContainer) {
+                    featuredContainer.innerHTML = products.slice(0, 3).map(product => `
+                        <div class="col-md-4 mb-4">
+                            <div class="card product-card h-100">
+                                <img src="${product.imageUrl}" class="card-img-top" alt="${product.name}" style="height: 200px; object-fit: cover;">
+                                <div class="card-body">
+                                    <h5 class="card-title">${product.name}</h5>
+                                    <p class="card-text">${product.description}</p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="h5 text-primary mb-0">$${product.price.toFixed(2)}</span>
+                                        <a href="#product-detail?id=${product.id}" class="btn btn-primary">View Details</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+            
+            function loadProducts() {
+                const productsContainer = document.getElementById('products-container');
+                if (!productsContainer) return;
+                
+                const products = JSON.parse(localStorage.getItem('products') || '[]');
+                const searchTerm = document.getElementById('searchInput') ? document.getElementById('searchInput').value.toLowerCase() : '';
+                const categoryFilter = document.getElementById('categoryFilter') ? document.getElementById('categoryFilter').value : '';
+                
+                const filteredProducts = products.filter(product => {
+                    const matchesSearch = product.name.toLowerCase().includes(searchTerm) || 
+                                         product.description.toLowerCase().includes(searchTerm);
+                    const matchesCategory = !categoryFilter || product.category === categoryFilter;
+                    return matchesSearch && matchesCategory;
+                });
+                
+                productsContainer.innerHTML = filteredProducts.map(product => `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card product-card h-100">
+                            <img src="${product.imageUrl}" class="card-img-top" alt="${product.name}" style="height: 250px; object-fit: cover;">
+                            <div class="card-body">
+                                <h5 class="card-title">${product.name}</h5>
+                                <p class="card-text">${product.description}</p>
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="h5 text-primary mb-0">$${product.price.toFixed(2)}</span>
+                                    <a href="#product-detail?id=${product.id}" class="btn btn-primary">View Details</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            
+            function calculateCartTotal() {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            }
+            
+            // These need to be global for the cart item buttons
+            window.updateQuantity = function(productId, change) {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const itemIndex = cart.findIndex(item => item.productId == productId);
+                
+                if (itemIndex !== -1) {
+                    cart[itemIndex].quantity += change;
+                    
+                    if (cart[itemIndex].quantity <= 0) {
+                        cart.splice(itemIndex, 1);
+                    }
+                    
+                    localStorage.setItem('cart', JSON.stringify(cart));
+                    cartPage(); // Reload the cart page
+                }
+            };
+            
+            window.removeFromCart = function(productId) {
+                const cart = JSON.parse(localStorage.getItem('cart') || '[]');
+                const newCart = cart.filter(item => item.productId != productId);
+                localStorage.setItem('cart', JSON.stringify(newCart));
+                cartPage(); // Reload the cart page
+            };
+        });
+    </script>
+</body>
+</html>
